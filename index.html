@@ -1,0 +1,400 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ortho Case Sheet</title>
+<meta name="theme-color" content="#4f46e5"><meta name="apple-mobile-web-app-capable" content="yes"><link rel="manifest" href="manifest.json">
+<script>
+// ===== Cloud settings: fill these two to go online (Supabase → Settings → API). Leave empty for offline demo mode. =====
+window.SUPABASE_URL = 'https://skkuxxqrymtcqkengtir.supabase.co';
+window.SUPABASE_ANON_KEY = 'sb_publishable_3n6n0-x07YIHwxWs6T5zGQ_Se---7lk';
+</script>
+<script src="supabase.js"></script><!-- @supabase/supabase-js 2.120.0, bundled -->
+<style>
+:root{--bg:#f6f7f9;--card:#fff;--ink:#1d2430;--mute:#6b7380;--line:#e3e6eb;--acc:#1f6feb;--acc2:#e8f0fe;--warn:#b42318}
+*{box-sizing:border-box}body{margin:0;font:15px/1.45 system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:var(--bg);color:var(--ink)}
+header{display:flex;align-items:center;gap:10px;padding:10px 16px;background:var(--card);border-bottom:1px solid var(--line);position:sticky;top:0;z-index:5}
+header h1{font-size:17px;margin:0;flex:1}
+button,.btn{font:inherit;border:1px solid var(--line);background:var(--card);border-radius:8px;padding:7px 12px;cursor:pointer;color:var(--ink)}
+button.primary{background:var(--acc);border-color:var(--acc);color:#fff}button.danger{color:var(--warn)}
+.wrap{display:grid;grid-template-columns:290px 1fr;min-height:calc(100vh - 54px)}
+aside{border-right:1px solid var(--line);background:var(--card);padding:12px;overflow:auto}
+aside input{width:100%;margin-bottom:8px}
+.pt{padding:9px 10px;border-radius:8px;cursor:pointer;margin-bottom:4px}.pt:hover{background:var(--bg)}.pt.on{background:var(--acc2)}
+.pt b{display:block}.pt small{color:var(--mute)}
+main{padding:16px;overflow:auto}
+.tabs{display:flex;gap:4px;flex-wrap:wrap;margin-bottom:12px}.tabs button{border-radius:20px}.tabs button.on{background:var(--ink);color:#fff;border-color:var(--ink)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px;margin-bottom:14px}
+.card h3{margin:0 0 12px;font-size:15px;color:var(--mute);text-transform:uppercase;letter-spacing:.04em}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:10px 14px}
+.grid .full{grid-column:1/-1}
+label{display:block;font-size:12.5px;color:var(--mute);margin-bottom:3px}
+input,select,textarea{font:inherit;width:100%;padding:7px 9px;border:1px solid var(--line);border-radius:8px;background:#fff;color:var(--ink)}
+textarea{min-height:64px;resize:vertical}
+.chips{display:flex;flex-wrap:wrap;gap:6px}.chips label{display:flex;align-items:center;gap:5px;color:var(--ink);font-size:14px;border:1px solid var(--line);border-radius:20px;padding:4px 10px;margin:0;cursor:pointer}.chips input{width:auto}
+table{width:100%;border-collapse:collapse}th,td{text-align:left;padding:7px 6px;border-bottom:1px solid var(--line);vertical-align:top;font-size:14px}th{color:var(--mute);font-weight:600;font-size:12.5px}
+.photos{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px}.photos figure{margin:0;background:var(--bg);border-radius:8px;overflow:hidden;position:relative}
+.photos img{width:100%;height:130px;object-fit:cover;display:block}.photos figcaption{font-size:12px;padding:5px 7px;color:var(--mute)}
+.photos figure button{position:absolute;top:4px;right:4px;padding:2px 7px;font-size:12px}
+.empty{color:var(--mute);text-align:center;padding:60px 20px}
+.note{font-size:12.5px;color:var(--mute)}.saved{font-size:12px;color:#1a7f37}
+.banner{background:#fff8e6;border:1px solid #f2d48a;padding:8px 12px;border-radius:8px;font-size:13px;margin-bottom:12px}
+.hdr{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:10px}.hdr h2{margin:0;flex:1;font-size:20px}
+#menuBtn{display:none}
+.vt{min-width:1050px}.vt td:nth-child(4) input,.vt td:nth-child(5) input{min-width:150px}.vt td:nth-child(6) input,.vt td:nth-child(7) input{min-width:180px}.vt td:nth-child(3) input{min-width:90px}
+@media (max-width:800px){.wrap{grid-template-columns:1fr}aside{display:none}aside.show{display:block;position:fixed;inset:54px 0 0 0;z-index:4}#menuBtn{display:inline-block}}
+@media print{header,aside,.tabs,.noprint,.banner{display:none!important}.wrap{display:block}main{padding:0}.card{break-inside:avoid;border:1px solid #999}.pane{display:block!important}body{background:#fff}input,select,textarea{border:none;padding:0}}
+/* ---- v2 colour theme ---- */
+:root{--bg:#f3f5fb;--acc:#4f46e5;--acc2:#eef2ff;--teal:#0d9488;--pink:#db2777;--amber:#d97706;--green:#16a34a;--red:#dc2626}
+header{background:linear-gradient(110deg,#0d9488,#4f46e5 60%,#7c3aed);color:#fff;border:none;box-shadow:0 2px 12px #4f46e533}
+header h1{color:#fff;letter-spacing:.01em}header button,header .btn{background:#ffffff22;border-color:#ffffff44;color:#fff!important}header button:hover,header .btn:hover{background:#ffffff38}
+#saved{position:fixed;bottom:18px;left:50%;transform:translateX(-50%) translateY(80px);background:#16a34a;color:#fff;padding:8px 16px;border-radius:20px;font-size:13px;transition:transform .25s;z-index:9;box-shadow:0 4px 14px #0003}#saved.show{transform:translateX(-50%) translateY(0)}
+button{transition:transform .08s,background .15s,box-shadow .15s}button:active{transform:scale(.96)}
+button.primary{background:linear-gradient(135deg,#4f46e5,#7c3aed);border:none;box-shadow:0 3px 10px #4f46e544}
+.pt{display:flex;gap:10px;align-items:center;transition:background .15s,transform .15s}.pt:hover{transform:translateX(3px)}.pt.on{background:var(--acc2);box-shadow:inset 3px 0 0 var(--acc)}
+.pt .meta{flex:1;min-width:0}.pt b{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.av{width:38px;height:38px;border-radius:50%;display:grid;place-items:center;color:#fff;font-weight:700;font-size:14px;flex:none}
+.av.big{width:54px;height:54px;font-size:20px}
+.badge{display:inline-block;padding:2px 9px;border-radius:12px;font-size:11.5px;font-weight:600}
+.st-Consultation{background:#e0f2fe;color:#0369a1}.st-Records{background:#fef3c7;color:#92400e}.st-Active{background:#dcfce7;color:#166534}.st-Retention{background:#ede9fe;color:#5b21b6}.st-Finished{background:#e5e7eb;color:#374151}.st-Discontinued{background:#fee2e2;color:#991b1b}
+.owe{color:var(--red);font-weight:600;font-size:11.5px}
+.tabs button{border:none;background:#fff;box-shadow:0 1px 3px #0001}.tabs button:hover{background:var(--acc2)}.tabs button.on{background:linear-gradient(135deg,#4f46e5,#7c3aed);color:#fff}
+.card{border:none;box-shadow:0 1px 3px #0000000d,0 4px 14px #4f46e50d;border-top:3px solid var(--c,#4f46e5);animation:fade .25s ease}
+.card h3{color:var(--c,#4f46e5)}
+@keyframes fade{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+input:focus,select:focus,textarea:focus{outline:none;border-color:var(--acc);box-shadow:0 0 0 3px #4f46e522}
+.chips label{transition:all .15s}.chips label:has(input:checked){background:var(--acc2);border-color:var(--acc);color:var(--acc);font-weight:600}
+.tiles{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:12px;margin-bottom:14px}
+.tile{border-radius:14px;padding:14px;color:#fff;box-shadow:0 4px 14px #0002;animation:fade .3s ease;cursor:default;transition:transform .15s}.tile:hover{transform:translateY(-3px)}
+.tile small{opacity:.85;font-size:12px;display:block}.tile b{font-size:19px;display:block;margin-top:3px}
+.g1{background:linear-gradient(135deg,#0d9488,#14b8a6)}.g2{background:linear-gradient(135deg,#4f46e5,#818cf8)}.g3{background:linear-gradient(135deg,#db2777,#f472b6)}.g4{background:linear-gradient(135deg,#d97706,#fbbf24)}.g5{background:linear-gradient(135deg,#16a34a,#4ade80)}.g6{background:linear-gradient(135deg,#dc2626,#f87171)}
+.bar{height:12px;background:#e5e7eb;border-radius:8px;overflow:hidden;margin:8px 0}.bar i{display:block;height:100%;border-radius:8px;background:linear-gradient(90deg,#16a34a,#4ade80);transition:width .6s ease}
+.money{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;text-align:center}.money div{background:var(--bg);border-radius:10px;padding:10px}.money b{display:block;font-size:18px}
+.kv{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:8px 16px}.kv div small{display:block;color:var(--mute);font-size:12px}.kv div span{font-weight:600}
+.tl{border-left:3px solid #c7d2fe;margin-left:6px;padding-left:16px}.tl .it{position:relative;padding:0 0 14px}.tl .it:before{content:"";position:absolute;left:-23px;top:4px;width:11px;height:11px;border-radius:50%;background:var(--acc);box-shadow:0 0 0 3px #fff}
+.pill{display:inline-block;background:var(--acc2);color:var(--acc);border-radius:12px;padding:2px 9px;font-size:12px;margin:2px 3px 2px 0}
+.paidcell input{color:var(--green);font-weight:600}
+/* stats */
+.chart{position:relative}.chart svg{display:block;width:100%;height:auto;overflow:visible}
+.chart .ax{fill:#666;font-size:11px}.chart .gl{stroke:#e5e7eb;stroke-width:1}.chart .bl{stroke:#9ca3af;stroke-width:1}
+.chart .m{transition:opacity .15s}.chart svg:hover .m{opacity:.55}.chart .m:hover{opacity:1}
+.legend{display:flex;flex-wrap:wrap;gap:12px;font-size:12.5px;color:#444;margin-bottom:6px}.legend i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:5px;vertical-align:-1px}
+#tip{position:fixed;pointer-events:none;background:#191919;color:#fff;font-size:12.5px;padding:6px 9px;border-radius:8px;z-index:20;opacity:0;transition:opacity .1s;white-space:nowrap;box-shadow:0 4px 12px #0003}
+.sgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(380px,1fr));gap:14px}.sgrid .card{margin:0}
+.filters{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px}.filters select{width:auto}
+@media (max-width:800px){.sgrid{grid-template-columns:1fr}}
+@media (max-width:800px){header .lbl{display:none}header{gap:6px;padding:8px 10px}header button,header .btn{padding:6px 9px}header h1{font-size:16px;white-space:nowrap}.tabs{flex-wrap:nowrap;overflow-x:auto;padding-bottom:4px}.tabs button{white-space:nowrap}.hdr h2{font-size:18px}.tile b{font-size:16px}.money b{font-size:15px}main{padding:12px}}
+@media print{.tile{color:#000;background:#fff!important;border:1px solid #999;box-shadow:none}.card{box-shadow:none}}
+</style>
+</head>
+<body>
+<header>
+  <button id="menuBtn" onclick="document.querySelector('aside').classList.toggle('show')">☰</button>
+  <h1>🦷<span class="lbl"> Ortho Case Sheet</span></h1>
+  <span id="saved" class="saved"></span>
+  <button onclick="showStats()" class="noprint">📊<span class="lbl"> Statistics</span></button>
+  <button onclick="showAppts()" class="noprint">📅<span class="lbl"> Appointments</span></button>
+  <button id="outBtn" onclick="logout()" class="noprint" style="display:none">🚪<span class="lbl"> Log out</span></button>
+  <button onclick="exportAll()" class="noprint">💾<span class="lbl"> Backup</span></button>
+  <label class="btn noprint" style="margin:0;color:var(--ink);font-size:15px">📂<span class="lbl"> Restore</span><input type="file" accept=".json" hidden onchange="importAll(this.files[0])"></label>
+</header>
+<div id="login" style="display:none;position:fixed;inset:0;z-index:30;background:linear-gradient(135deg,#0d9488,#4f46e5 60%,#7c3aed);place-items:center;padding:20px">
+ <form onsubmit="doLogin(event)" style="background:#fff;border-radius:18px;padding:28px;width:100%;max-width:360px;box-shadow:0 20px 50px #0004">
+  <div style="font-size:40px;text-align:center">🦷</div><h2 style="text-align:center;margin:6px 0 18px">Ortho Case Sheet</h2>
+  <label>Email</label><input id="lgEmail" type="email" autocomplete="username" required style="margin-bottom:10px">
+  <label>Password</label><input id="lgPass" type="password" autocomplete="current-password" required style="margin-bottom:14px">
+  <button class="primary" style="width:100%;padding:10px">Log in</button>
+  <p id="lgErr" style="color:var(--red);font-size:13px;min-height:18px;margin:10px 0 0"></p>
+  <p class="note" style="text-align:center;margin:4px 0 0"><a href="#" onclick="resetPw();return false">Forgot password?</a></p>
+ </form></div>
+<div id="busy" style="display:none;position:fixed;top:64px;left:50%;transform:translateX(-50%);background:#191919;color:#fff;padding:6px 14px;border-radius:20px;font-size:13px;z-index:25">Loading…</div>
+<div class="wrap">
+  <aside>
+    <button class="primary" style="width:100%;margin-bottom:8px" onclick="newPatient()">+ New patient</button>
+    <input id="q" placeholder="Search name, file no., clinic…" oninput="renderList()">
+    <select id="clinicFilter" onchange="renderList()" style="margin-bottom:8px"></select>
+    <div id="list"></div>
+  </aside>
+  <main id="main"><div class="empty">Select a patient or add a new one.</div></main>
+</div>
+
+<datalist id="wires"><option value="0.012 NiTi"><option value="0.014 NiTi"><option value="0.016 NiTi"><option value="0.018 NiTi"><option value="0.016x0.022 NiTi"><option value="0.017x0.025 NiTi"><option value="0.019x0.025 NiTi"><option value="0.016 SS"><option value="0.018 SS"><option value="0.020 SS"><option value="0.016x0.022 SS"><option value="0.017x0.025 SS"><option value="0.019x0.025 SS"><option value="0.017x0.025 TMA"><option value="0.019x0.025 TMA"><option value="Passive / no change"><option value="Debond"></datalist>
+<datalist id="procs"><option value="Bond upper"><option value="Bond lower"><option value="Wire change"><option value="Rebond bracket"><option value="Power chain"><option value="Open coil spring"><option value="Ligature tie-back"><option value="Elastics started"><option value="Expander activation"><option value="TMA/TAD placement"><option value="IPR"><option value="Records"><option value="Debond + retainers"><option value="Retainer check"></datalist>
+<datalist id="elas"><option value="Class II 3/16" medium"><option value="Class III 3/16" medium"><option value="Box elastics"><option value="Triangle elastics"><option value="Cross elastics"><option value="Full time"><option value="Night only"></datalist>
+<div id="tip"></div>
+<script>
+// ---------- Storage (IndexedDB, on this device only) ----------
+const DB='orthoCaseSheet', ST='patients';
+let db, patients=[], cur=null, tab='visits';
+// ---- Cloud (Supabase) layer: used when SUPABASE_URL is set ----
+const CLOUD=!!(window.SUPABASE_URL&&window.SUPABASE_ANON_KEY&&window.supabase);
+const sb=CLOUD?window.supabase.createClient(window.SUPABASE_URL,window.SUPABASE_ANON_KEY):null;
+const URLS={}; // photo path -> signed url
+function busy(on,t){const b=document.getElementById('busy');b.textContent=t||'Loading…';b.style.display=on?'block':'none'}
+async function cloudGetAll(){const{data,error}=await sb.from('patients').select('id,data');if(error){alert('Could not load: '+error.message);return[]}return data.map(r=>({...r.data,id:r.id}))}
+async function dataUrlToBlob(u){return (await fetch(u)).blob()}
+async function uploadPhoto(blob){const{data:{user}}=await sb.auth.getUser();const path=`${user.id}/${uid()}.jpg`;const{error}=await sb.storage.from('photos').upload(path,blob,{contentType:'image/jpeg'});if(error)throw error;return path}
+async function cloudPut(p){for(const ph of p.photos||[]){if(ph.src&&ph.src.startsWith('data:')&&!ph.path){ph.path=await uploadPhoto(await dataUrlToBlob(ph.src));delete ph.src}}
+  const{error}=await sb.from('patients').upsert({id:p.id,data:p,updated_at:new Date().toISOString()});if(error){alert('Save failed: '+error.message+'\nCheck your internet and try again.');throw error}}
+async function cloudDel(p){const paths=(p.photos||[]).map(x=>x.path).filter(Boolean);if(paths.length)await sb.storage.from('photos').remove(paths);await sb.from('patients').delete().eq('id',p.id)}
+async function signPhotos(p){const need=(p.photos||[]).map(x=>x.path).filter(x=>x&&!URLS[x]);if(!CLOUD||!need.length)return;const{data}=await sb.storage.from('photos').createSignedUrls(need,3600);(data||[]).forEach(d=>{if(d.signedUrl)URLS[d.path]=d.signedUrl})}
+const psrc=x=>x.src||URLS[x.path]||'';
+async function doLogin(e){e.preventDefault();const err=document.getElementById('lgErr');err.textContent='';const{error}=await sb.auth.signInWithPassword({email:lgEmail.value.trim(),password:lgPass.value});if(error){err.textContent=error.message;return}document.getElementById('login').style.display='none';await boot()}
+async function resetPw(){const em=lgEmail.value.trim();if(!em)return lgErr.textContent='Type your email first.';await sb.auth.resetPasswordForEmail(em,{redirectTo:location.href.split('#')[0]});lgErr.textContent='Reset link sent to your email.'}
+async function logout(){await sb.auth.signOut();location.reload()}
+function openDB(){return new Promise((res,rej)=>{const r=indexedDB.open(DB,1);r.onupgradeneeded=()=>r.result.createObjectStore(ST,{keyPath:'id'});r.onsuccess=()=>res(r.result);r.onerror=()=>rej(r.error)})}
+function tx(mode){return db.transaction(ST,mode).objectStore(ST)}
+function getAll(){if(CLOUD)return cloudGetAll();return new Promise(r=>{const q=tx('readonly').getAll();q.onsuccess=()=>r(q.result)})}
+function put(p){if(CLOUD)return cloudPut(p);return new Promise(r=>{const q=tx('readwrite').put(p);q.onsuccess=()=>r()})}
+function del(id){if(CLOUD)return cloudDel(patients.find(p=>p.id===id)||{id});return new Promise(r=>{const q=tx('readwrite').delete(id);q.onsuccess=()=>r()})}
+const uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,7);
+const esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const today=()=>new Date().toISOString().slice(0,10);
+
+// ---------- Case sheet schema ----------
+// [key, label, type, options]  type: t=text, n=number, d=date, s=select, a=textarea, c=checkboxes
+const SECTIONS={
+ visits:{title:'🗓️ Visits & payments',c:'#d97706',visits:true},
+ summary:{title:'⭐ Summary',summary:true},
+ info:{title:'👤 Patient info',c:'#0d9488',cards:[
+  ['Personal',[['name','Full name','t'],['fileNo','File no.','t'],['dob','Date of birth','d'],['sex','Sex','s',['','Female','Male']],['phone','Phone','t'],['guardian','Parent / guardian','t'],['clinic','Clinic','t'],['referredBy','Referred by','t'],['firstVisit','First visit','d'],['status','Status','s',['Consultation','Records','Active treatment','Retention','Finished','Discontinued']]]],
+  ['Chief complaint',[['complaint','Chief complaint (patient words)','a',null,'full'],['motivation','Motivation','s',['','Patient','Parent','Dentist referral']]]],
+  ['History',[['medical','Medical history (allergies, meds, conditions)','a',null,'full'],['medFlags','Flags','c',['Allergy','Bleeding disorder','Cardiac','Diabetes','Asthma','Epilepsy','Bisphosphonates','Pregnant']],['dental','Dental history (trauma, extractions, previous ortho)','a',null,'full'],['habits','Habits','c',['Thumb sucking','Tongue thrust','Mouth breathing','Nail biting','Bruxism','Lip biting']],['growth','Growth stage (CVM)','s',['','CS1','CS2','CS3','CS4','CS5','CS6']]]]
+ ]},
+ exam:{title:'🔍 Examination',c:'#4f46e5',cards:[
+  ['Extraoral',[['profile','Profile','s',['','Straight','Convex','Concave']],['faceForm','Facial type','s',['','Mesofacial','Dolichofacial','Brachyfacial']],['facialSym','Facial symmetry','s',['','Symmetric','Asymmetric']],['lipComp','Lip competence','s',['','Competent','Incompetent','Potentially competent']],['nasolabial','Nasolabial angle','s',['','Normal','Obtuse','Acute']],['smileLine','Smile line','s',['','Low','Average','High / gummy']],['incisorShow','Incisor show at rest (mm)','n'],['tmj','TMJ','s',['','Normal','Clicking','Pain','Limited opening']],['eoNotes','Extraoral notes','a',null,'full']]],
+  ['Intraoral',[['dentition','Dentition','s',['','Primary','Mixed','Permanent']],['oh','Oral hygiene','s',['','Good','Fair','Poor']],['gingiva','Gingiva','s',['','Healthy','Gingivitis','Recession']],['missing','Missing / unerupted teeth','t'],['caries','Caries / restorations','t'],['ioNotes','Intraoral notes','a',null,'full']]],
+  ['Occlusion',[['molarR','Molar R','s',['','Class I','Class II ½ unit','Class II full','Class III ½ unit','Class III full']],['molarL','Molar L','s',['','Class I','Class II ½ unit','Class II full','Class III ½ unit','Class III full']],['canineR','Canine R','s',['','Class I','Class II','Class III']],['canineL','Canine L','s',['','Class I','Class II','Class III']],['angle','Angle classification','s',['','Class I','Class II div 1','Class II div 2','Class III']],['overjet','Overjet (mm)','n'],['overbite','Overbite (mm / %)','t'],['openbite','Open bite','s',['','None','Anterior','Posterior']],['crossbite','Crossbite','t'],['midUpper','Upper midline vs face','t'],['midLower','Lower midline vs upper','t'],['crowdU','Upper crowding (+) / spacing (−) mm','n'],['crowdL','Lower crowding (+) / spacing (−) mm','n'],['curveSpee','Curve of Spee','s',['','Flat','Normal','Deep']],['bolton','Bolton discrepancy','t']]]
+ ]},
+ ceph:{title:'📐 Ceph',c:'#7c3aed',ceph:true},
+ plan:{title:'🩺 Diagnosis & plan',c:'#db2777',cards:[
+  ['Diagnosis',[['skeletal','Skeletal','s',['','Class I','Class II','Class III']],['vertical','Vertical','s',['','Normodivergent','Hyperdivergent','Hypodivergent']],['problemList','Problem list','a',null,'full'],['diagnosis','Diagnosis summary','a',null,'full']]],
+  ['Fees',[['price','Total treatment price','n'],['currency','Currency','s',['IQD','USD']],['discount','Discount','n'],['downPay','Down payment (at start)','n'],['payDate','Down payment date','d']]],
+  ['Treatment plan',[['objectives','Objectives','a',null,'full'],['extraction','Extraction plan','s',['','Non-extraction','4 premolars (4/4)','Upper 4s only','Upper 4s + lower 5s','Other']],['extractNotes','Extraction details','t'],['appliance','Appliance','c',['MBT fixed','Roth fixed','Self-ligating','Ceramic','Lingual','Clear aligners','RME / expander','Functional','Headgear','TADs','Removable']],['anchorage','Anchorage','s',['','Minimum','Moderate','Maximum']],['estDuration','Estimated duration (months)','n'],['retention','Retention plan','t'],['payNotes','Payment notes','t'],['planNotes','Plan notes','a',null,'full']]]
+ ]},
+ photos:{title:'📷 Photos',c:'#0891b2',photos:true},
+ consent:{title:'✍️ Consent',c:'#16a34a',cards:[
+  ['Informed consent',[['consentRisks','Risks explained','c',['Root resorption','Decalcification','Relapse','TMJ','Gingival recession','Prolonged treatment','Compliance dependence']],['consentAlt','Alternatives discussed','t',null,'full'],['consentBy','Consent given by','t'],['consentDate','Date','d'],['consentSigned','Signed form on file','s',['','Yes','No']]]]
+ ]}
+};
+const CEPH=[['SNA','82 ± 2'],['SNB','80 ± 2'],['ANB','2 ± 2'],['Wits','0 ± 2 mm'],['SN-MP','32 ± 5'],['FMA','25 ± 5'],['U1-SN','103 ± 6'],['U1-PP','110 ± 5'],['IMPA','90 ± 5'],['Interincisal','131 ± 6'],['LAFH %','55%'],['E-line upper lip','-4 mm'],['E-line lower lip','-2 mm']];
+
+// ---------- Render ----------
+function renderList(){
+  const q=document.getElementById('q').value.toLowerCase(), cf=document.getElementById('clinicFilter').value;
+  const clinics=[...new Set(patients.map(p=>p.clinic).filter(Boolean))].sort();
+  const sel=document.getElementById('clinicFilter');
+  sel.innerHTML='<option value="">All clinics</option>'+clinics.map(c=>`<option ${c===cf?'selected':''}>${esc(c)}</option>`).join('');
+  const L=patients.filter(p=>(!cf||p.clinic===cf)&&[p.name,p.fileNo,p.clinic,p.phone].join(' ').toLowerCase().includes(q))
+    .sort((a,b)=>(b.updated||'').localeCompare(a.updated||''));
+  document.getElementById('list').innerHTML=L.map(p=>(()=>{const m=money(p);return `<div class="pt ${cur&&cur.id===p.id?'on':''}" onclick="openPatient('${p.id}')">${avatar(p)}<div class="meta"><b>${esc(p.name||'(no name)')}</b><small>${esc(p.fileNo||'')} · ${esc(p.clinic||'—')}</small><div>${badge(p.status)} ${m.rem>0?`<span class="owe">owes ${fmt(m.rem,m.cur)}</span>`:''}</div></div></div>`})()).join('')||'<p class="note">No patients found.</p>';
+}
+function field([k,l,t,opt,cls]){
+  const v=cur[k]??'';
+  let h;
+  if(t==='s')h=`<select data-k="${k}">${opt.map(o=>`<option ${o===v?'selected':''}>${esc(o)}</option>`).join('')}</select>`;
+  else if(t==='a')h=`<textarea data-k="${k}">${esc(v)}</textarea>`;
+  else if(t==='c'){const a=Array.isArray(v)?v:[];h=`<div class="chips">${opt.map(o=>`<label><input type="checkbox" data-c="${k}" value="${esc(o)}" ${a.includes(o)?'checked':''}>${esc(o)}</label>`).join('')}</div>`}
+  else h=`<input data-k="${k}" type="${t==='n'?'number':t==='d'?'date':'text'}" step="any" value="${esc(v)}">`;
+  return `<div class="${cls||(t==='c'?'full':'')}"><label>${esc(l)}</label>${h}</div>`;
+}
+const COLORS=['#0d9488','#4f46e5','#db2777','#d97706','#7c3aed','#0891b2','#16a34a','#e11d48'];
+function hue(n){let h=0;for(const c of String(n||'?'))h=(h*31+c.charCodeAt(0))>>>0;return COLORS[h%COLORS.length]}
+function initials(n){n=String(n||'?').replace(/^Sample\s*[–-]\s*/,'');return n.split(/\s+/).filter(Boolean).slice(0,2).map(w=>w[0]).join('').toUpperCase()||'?'}
+function avatar(p,big){return `<div class="av ${big?'big':''}" style="background:${hue(p.name)}">${esc(initials(p.name))}</div>`}
+function badge(st){return st?`<span class="badge st-${esc(String(st).split(' ')[0])}">${esc(st)}</span>`:''}
+const num=v=>Number(v)||0;
+function money(p){const total=Math.max(0,num(p.price)-num(p.discount));const paid=num(p.downPay)+(p.visits||[]).reduce((a,v)=>a+num(v.paid),0);return{total,paid,rem:total-paid,cur:p.currency||'IQD'}}
+const fmt=(n,c)=>Number(n).toLocaleString('en-US')+' '+(c||'IQD');
+function age(d){if(!d)return'';const b=new Date(d),n=new Date();let a=n.getFullYear()-b.getFullYear();if(n<new Date(n.getFullYear(),b.getMonth(),b.getDate()))a--;return a+' y'}
+function renderMain(){
+  const m=document.getElementById('main');
+  if(!cur){m.innerHTML='<div class="empty">Select a patient or add a new one.</div>';return}
+  let h=`<div class="hdr">${avatar(cur,1)}<h2>${esc(cur.name||'New patient')} ${badge(cur.status)}</h2><span class="note">${esc(cur.fileNo||'')} ${cur.dob?'· '+age(cur.dob):''} ${cur.clinic?'· '+esc(cur.clinic):''}</span>
+   <button class="noprint" onclick="window.print()">Print / PDF</button><button class="danger noprint" onclick="removePatient()">Delete</button></div>
+   <div class="tabs">${Object.entries(SECTIONS).map(([k,s])=>`<button class="${k===tab?'on':''}" onclick="tab='${k}';renderMain();scrollTo({top:0,behavior:'smooth'})">${s.title}</button>`).join('')}</div>`;
+  const s=SECTIONS[tab];
+  if(s.summary)h+=summaryHTML();
+  if(s.cards)h+=s.cards.map(([t,fs])=>`<div class="card" style="--c:${s.c}"><h3>${t}</h3><div class="grid">${fs.map(field).join('')}</div></div>`).join('');
+  if(s.ceph){cur.ceph=cur.ceph||{};h+=`<div class="card" style="--c:${s.c}"><h3>Cephalometric analysis</h3><div class="grid" style="margin-bottom:10px">${field(['cephDate','Ceph date','d'])}${field(['cephType','Analysis','s',['','Steiner','McNamara','Downs','Tweed','Mixed']])}</div>
+   <table><tr><th>Measure</th><th>Norm</th><th>Pre-treatment</th><th>Progress</th><th>Post-treatment</th></tr>
+   ${CEPH.map(([n,norm])=>`<tr><td>${n}</td><td class="note">${norm}</td>${['pre','mid','post'].map(c=>`<td><input data-ceph="${n}|${c}" value="${esc((cur.ceph[n]||{})[c])}"></td>`).join('')}</tr>`).join('')}</table>
+   <p class="note">Norms are common textbook values; edit to the norms you use (e.g. Iraqi/Arab population norms).</p>${field(['cephNotes','Ceph notes','a',null,'full'])}</div>`}
+  if(s.visits){cur.visits=cur.visits||[];const mm=money(cur);h+=`<div class="card" style="--c:${s.c}"><h3>💰 Payments</h3>${moneyHTML(mm)}<p class="note">Set total price and down payment in Diagnosis &amp; plan → Fees. Enter each installment in the "Paid" column below.</p></div><div class="card" style="--c:${s.c}"><h3>Visit log</h3><button class="primary noprint" onclick="addVisit()">+ Add visit</button> <span class="note noprint">New visits copy the last wires; tap a field for presets.</span>
+   <div style="overflow:auto;margin-top:10px"><table class="vt"><tr><th style="width:130px">Date</th><th>💵 Paid</th><th>Clinic</th><th>Upper wire</th><th>Lower wire</th><th>Procedure / adjustments</th><th>Elastics / instructions</th><th>Next</th><th class="noprint"></th></tr>
+   ${cur.visits.map((v,i)=>`<tr>${['date','paid','clinic','uw','lw','proc','elastics','next'].map(c=>`<td class="${c==='paid'?'paidcell':''}">${c==='proc'||c==='elastics'?`<input data-v="${i}|${c}" list="${c==='proc'?'procs':'elas'}" value="${esc(v[c])}">`:`<input data-v="${i}|${c}" ${c==='date'||c==='next'?'type="date"':c==='paid'?'type="number" min="0" step="any" placeholder="0" style="min-width:110px"':''} ${c==='uw'||c==='lw'?'list="wires"':''} value="${esc(v[c])}">`}</td>`).join('')}<td class="noprint"><button class="danger" onclick="delVisit(${i})">✕</button></td></tr>`).join('')}</table></div>
+   ${cur.visits.length?'':'<p class="note">No visits yet.</p>'}</div>`}
+  if(s.photos){cur.photos=cur.photos||[];h+=`<div class="card" style="--c:${s.c}"><h3>Photos, X-rays, scans</h3>
+   <div class="noprint" style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:10px"><select id="phTag">${['Frontal','Smile','Profile','Intraoral right','Intraoral front','Intraoral left','Upper occlusal','Lower occlusal','OPG','Lateral ceph','Progress','Final','Other'].map(o=>`<option>${o}</option>`).join('')}</select>
+   <label class="btn" style="margin:0;color:var(--ink);font-size:15px">Add photo<input type="file" accept="image/*" multiple hidden onchange="addPhotos(this.files)"></label></div>
+   <div class="photos">${cur.photos.map((p,i)=>`<figure><img src="${psrc(p)}" onclick="window.open().document.write('<img src=&quot;'+this.src+'&quot; style=max-width:100%>')"><figcaption>${esc(p.tag)} · ${esc(p.date)}</figcaption><button class="danger noprint" onclick="delPhoto(${i})">✕</button></figure>`).join('')}</div>
+   ${cur.photos.length?'':'<p class="note">No photos yet. Photos are resized to save space.</p>'}</div>`}
+  m.innerHTML=h;
+  m.querySelectorAll('[data-k]').forEach(e=>e.addEventListener('input',()=>{cur[e.dataset.k]=e.value;save()}));
+  m.querySelectorAll('[data-c]').forEach(e=>e.addEventListener('change',()=>{cur[e.dataset.c]=[...m.querySelectorAll(`[data-c="${e.dataset.c}"]:checked`)].map(x=>x.value);save()}));
+  m.querySelectorAll('[data-ceph]').forEach(e=>e.addEventListener('input',()=>{const[n,c]=e.dataset.ceph.split('|');(cur.ceph[n]=cur.ceph[n]||{})[c]=e.value;save()}));
+  m.querySelectorAll('[data-v]').forEach(e=>e.addEventListener('input',()=>{const[i,c]=e.dataset.v.split('|');cur.visits[i][c]=e.value;save();if(c==='paid'){const x=m.querySelector('.money-wrap');if(x)x.outerHTML=moneyHTML(money(cur))}}));
+}
+function moneyHTML(m){const pct=m.total?Math.min(100,Math.round(m.paid/m.total*100)):0;
+  return `<div class="money-wrap"><div class="money"><div><small>Total</small><b>${fmt(m.total,m.cur)}</b></div><div><small>Paid</small><b style="color:var(--green)">${fmt(m.paid,m.cur)}</b></div><div><small>Remaining</small><b style="color:${m.rem>0?'var(--red)':'var(--green)'}">${fmt(m.rem,m.cur)}</b></div></div><div class="bar"><i style="width:${pct}%"></i></div><small class="note">${m.total?pct+'% paid':'No price set yet'}</small></div>`}
+function summaryHTML(){
+  const p=cur,m=money(p),vs=(p.visits||[]).slice().sort((a,b)=>(b.date||'').localeCompare(a.date||'')),last=vs[0]||{};
+  const start=p.startDate||(vs.length?vs[vs.length-1].date:p.firstVisit);
+  const months=start?Math.max(0,Math.round((Date.now()-new Date(start))/2.63e9)):0, est=num(p.estDuration), tp=est?Math.min(100,Math.round(months/est*100)):0;
+  const next=last.next||'—', overdue=last.next&&last.next<today();
+  const kv=(l,v)=>v&&(!Array.isArray(v)||v.length)?`<div><small>${l}</small><span>${Array.isArray(v)?v.map(x=>`<span class="pill">${esc(x)}</span>`).join(''):esc(v)}</span></div>`:'';
+  const pays=[...(num(p.downPay)?[{date:p.payDate||start||'',paid:p.downPay,what:'Down payment'}]:[]),...vs.filter(v=>num(v.paid)).map(v=>({date:v.date,paid:v.paid,what:v.proc||'Visit'}))].sort((a,b)=>(b.date||'').localeCompare(a.date||''));
+  return `<div class="tiles">
+   <div class="tile g2"><small>Malocclusion</small><b>${esc(p.angle||'—')}</b></div>
+   <div class="tile g1"><small>Appliance</small><b>${esc((p.appliance||[])[0]||'—')}</b></div>
+   <div class="tile g4"><small>In treatment</small><b>${months} ${est?'/ '+est:''} mo</b></div>
+   <div class="tile ${overdue?'g6':'g3'}"><small>Next visit ${overdue?'(overdue)':''}</small><b>${esc(next)}</b></div>
+   <div class="tile ${m.rem>0?'g6':'g5'}"><small>Balance</small><b>${m.total?fmt(m.rem,m.cur):'—'}</b></div></div>
+  <div class="card" style="--c:#16a34a"><h3>💰 Payments</h3>${moneyHTML(m)}
+   ${pays.length?`<table style="margin-top:8px"><tr><th>Date</th><th>For</th><th>Amount</th></tr>${pays.map(x=>`<tr><td>${esc(x.date)}</td><td>${esc(x.what)}</td><td style="color:var(--green);font-weight:600">${fmt(num(x.paid),m.cur)}</td></tr>`).join('')}</table>`:''}</div>
+  <div class="card" style="--c:#4f46e5"><h3>🦷 Case snapshot</h3>
+   ${p.complaint?`<p style="margin:0 0 10px">“${esc(p.complaint)}”</p>`:''}
+   <div class="kv">${kv('Skeletal',[p.skeletal,p.vertical].filter(Boolean).join(', '))}${kv('Molar R / L',[p.molarR,p.molarL].filter(Boolean).join(' / '))}${kv('Overjet',p.overjet!=null&&p.overjet!==''?p.overjet+' mm':'')}${kv('Overbite',p.overbite)}${kv('Crowding U / L',(p.crowdU||p.crowdL)?`${p.crowdU||0} / ${p.crowdL||0} mm`:'')}${kv('Crossbite',p.crossbite)}${kv('Extraction',p.extraction)}${kv('Appliance',p.appliance)}${kv('Current wires',(last.uw||last.lw)?`U ${last.uw||'—'} · L ${last.lw||'—'}`:'')}${kv('Elastics',last.elastics)}${kv('Habits',p.habits)}${kv('Medical flags',p.medFlags)}</div>
+   ${p.diagnosis?`<p style="margin:12px 0 0"><b>Diagnosis:</b> ${esc(p.diagnosis)}</p>`:''}</div>
+  ${est?`<div class="card" style="--c:#d97706"><h3>⏱️ Treatment progress</h3><div class="bar"><i style="width:${tp}%;background:linear-gradient(90deg,#d97706,#fbbf24)"></i></div><small class="note">${months} of ~${est} months (${tp}%) · started ${esc(start||'—')}</small></div>`:''}
+  <div class="card" style="--c:#7c3aed"><h3>🗓️ Recent visits</h3>${vs.length?`<div class="tl">${vs.slice(0,5).map(v=>`<div class="it"><b>${esc(v.date)}</b> · ${esc(v.clinic||'')}<br><span class="note">${esc(v.proc||'—')}${v.uw||v.lw?` · U ${esc(v.uw||'—')} / L ${esc(v.lw||'—')}`:''}${num(v.paid)?` · <span style="color:var(--green)">paid ${fmt(num(v.paid),m.cur)}</span>`:''}</span></div>`).join('')}</div>`:'<p class="note">No visits yet.</p>'}
+   <button class="noprint" onclick="tab='visits';renderMain()">Open visit log →</button></div>
+  ${(p.photos||[]).length?`<div class="card" style="--c:#0891b2"><h3>📷 Latest photos</h3><div class="photos">${p.photos.slice(-4).map(x=>`<figure><img src="${psrc(x)}"><figcaption>${esc(x.tag)}</figcaption></figure>`).join('')}</div></div>`:''}`;
+}
+let t;function save(){cur.updated=new Date().toISOString();clearTimeout(t);t=setTimeout(async()=>{await put(cur);renderList();const s=document.getElementById('saved');s.textContent='Saved ✓';s.classList.add('show');clearTimeout(s._t);s._t=setTimeout(()=>s.classList.remove('show'),1300)},400)}
+
+// ---------- Appointments across clinics ----------
+function showAppts(){
+  cur=null;renderList();document.querySelector('aside').classList.remove('show');
+  const cf=document.getElementById('clinicFilter').value, t0=today();
+  const lim=new Date();lim.setDate(lim.getDate()+14);const t14=lim.toISOString().slice(0,10);
+  const rows=[];
+  for(const p of patients){if(['Finished','Discontinued'].includes(p.status))continue;const v=(p.visits||[]).slice().sort((a,b)=>(b.date||'').localeCompare(a.date||''))[0];if(!v||!v.next)continue;const cl=v.clinic||p.clinic||'';if(cf&&cl!==cf)continue;rows.push({p,v,cl})}
+  rows.sort((a,b)=>a.v.next.localeCompare(b.v.next));
+  const sec=(t,L)=>`<div class="card"><h3>${t} (${L.length})</h3>${L.length?`<table><tr><th>Due</th><th>Patient</th><th>Clinic</th><th>Current wires</th><th>Last visit</th></tr>${L.map(({p,v,cl})=>`<tr style="cursor:pointer" onclick="openPatient('${p.id}');tab='visits';renderMain()"><td><b>${v.next}</b></td><td>${esc(p.name)}<br><small class="note">${esc(p.fileNo||'')} · ${esc(p.phone||'')}</small></td><td>${esc(cl)}</td><td>U: ${esc(v.uw||'—')}<br>L: ${esc(v.lw||'—')}</td><td>${esc(v.date)}<br><small class="note">${esc(v.proc||'')}</small></td></tr>`).join('')}</table>`:'<p class="note">None.</p>'}</div>`;
+  document.getElementById('main').innerHTML=`<div class="hdr"><h2>Appointments</h2><span class="note">${cf?esc(cf):'All clinics'} · based on "Next" date of each patient's latest visit</span><button class="noprint" onclick="window.print()">Print</button></div>`
+   +sec('Overdue',rows.filter(r=>r.v.next<t0))+sec('Today',rows.filter(r=>r.v.next===t0))+sec('Next 14 days',rows.filter(r=>r.v.next>t0&&r.v.next<=t14));
+}
+
+// ---------- Statistics ----------
+const SERIES=['#257de0','#f47230','#00b894','#f2a600','#ee7fac','#008a17','#6a4ce2','#ec4647']; // validated categorical order
+let statRange=12, statCur='IQD';
+const tipEl=()=>document.getElementById('tip');
+document.addEventListener('mousemove',e=>{const t=e.target.closest&&e.target.closest('[data-tip]'),el=tipEl();if(!el)return;if(!t){el.style.opacity=0;return}el.innerHTML=t.dataset.tip;el.style.opacity=1;const x=Math.min(e.clientX+14,innerWidth-el.offsetWidth-8);el.style.left=x+'px';el.style.top=(e.clientY-el.offsetHeight-10)+'px'});
+const kfmt=n=>n>=1e6?(+(n/1e6).toFixed(1))+'M':n>=1e3?(n/1e3).toFixed(0)+'k':String(Math.round(n));
+function monthsBack(n){const a=[],d=new Date();d.setDate(1);for(let i=n-1;i>=0;i--){const x=new Date(d.getFullYear(),d.getMonth()-i,1);a.push(x.toISOString().slice(0,7))}return a}
+const mfull=m=>new Date(m+'-15').toLocaleString('en-US',{month:'long',year:'numeric'});
+const mlabel=m=>new Date(m+'-15').toLocaleString('en-US',{month:'short'})+(m.endsWith('-01')?" '"+m.slice(2,4):'');
+function niceMax(v){if(v<=0)return 1;const p=10**Math.floor(Math.log10(v)),f=v/p;return (f<=1?1:f<=2?2:f<=2.5?2.5:f<=5?5:10)*p}
+// stacked vertical bars: cats = x labels, series=[{name,color,vals[]}]
+function vbars(cats,series,fmtv,unit){
+  const W=560,H=220,L=44,B=24,T=10,iw=W-L-8,ih=H-B-T,tot=cats.map((_,i)=>series.reduce((a,s)=>a+s.vals[i],0)),mx=niceMax(Math.max(...tot)),bw=Math.min(28,iw/cats.length*.62),step=iw/cats.length;
+  const f=mx/10**Math.floor(Math.log10(mx)),nt=(f===2.5||f===5)?5:4;let g='';for(let k=0;k<=nt;k++){const y=T+ih-ih*k/nt;g+=`<line class="${k?'gl':'bl'}" x1="${L}" x2="${W-8}" y1="${y}" y2="${y}"/><text class="ax" x="${L-6}" y="${y+4}" text-anchor="end">${kfmt(mx*k/nt)}</text>`}
+  cats.forEach((c,i)=>{const x=L+step*i+(step-bw)/2;let y0=T+ih;const parts=series.map(s=>({s,v:s.vals[i]})).filter(o=>o.v>0);
+    parts.forEach((o,j)=>{const h=o.v/mx*ih,top=j===parts.length-1;const y=y0-h;
+      const tip=`<b>${mfull(c)}</b><br>${series.length>1?esc(o.s.name)+': ':''}${fmtv(o.v)}${series.length>1?`<br>Total: ${fmtv(tot[i])}`:''}`;
+      g+=top?`<path class="m" d="M${x},${y0-(j?1:0)} V${y+4} q0,-4 4,-4 h${bw-8} q4,0 4,4 V${y0-(j?1:0)} Z" fill="${o.s.color}" data-tip="${esc(tip)}"/>`:`<rect class="m" x="${x}" y="${y+1}" width="${bw}" height="${Math.max(0,h-(j?2:1))}" fill="${o.s.color}" data-tip="${esc(tip)}"/>`;
+      y0=y;});
+    if(cats.length<=12||i%2===0)g+=`<text class="ax" x="${x+bw/2}" y="${H-6}" text-anchor="middle">${mlabel(c)}</text>`;
+    g+=`<rect x="${L+step*i}" y="${T}" width="${step}" height="${ih}" fill="transparent" data-tip="${esc(`<b>${mfull(c)}</b><br>${series.length>1?series.filter(s=>s.vals[i]).map(s=>esc(s.name)+': '+fmtv(s.vals[i])).join('<br>')+'<br>Total: ':''}${fmtv(tot[i])}`)}" style="pointer-events:${tot[i]?'none':'all'}"/>`;});
+  const leg=series.length>1?`<div class="legend">${series.map(s=>`<span><i style="background:${s.color}"></i>${esc(s.name)}</span>`).join('')}</div>`:'';
+  return `${leg}<div class="chart"><svg viewBox="0 0 ${W} ${H}" role="img">${g}</svg></div>`;
+}
+// horizontal bars with direct value labels
+function hbars(rows,color,fmtv){
+  if(!rows.length)return '<p class="note">No data yet.</p>';
+  const mx=Math.max(...rows.map(r=>r[1]));
+  return `<div class="chart">${rows.map(([k,v])=>`<div style="display:grid;grid-template-columns:130px 1fr 70px;align-items:center;gap:8px;margin:5px 0;font-size:13px" data-tip="${esc(`<b>${esc(k)}</b><br>${fmtv(v)}`)}"><span style="overflow:hidden;text-overflow:ellipsis;white-space:nowrap">${esc(k)}</span><div style="height:14px"><div style="height:14px;width:${Math.max(2,v/mx*100)}%;background:${color};border-radius:0 4px 4px 0;transition:width .6s"></div></div><b style="font-size:12.5px">${fmtv(v)}</b></div>`).join('')}</div>`;
+}
+function countBy(arr){const m={};arr.forEach(k=>{if(k)m[k]=(m[k]||0)+1});return Object.entries(m).sort((a,b)=>b[1]-a[1])}
+function showStats(){
+  cur=null;renderList();document.querySelector('aside').classList.remove('show');
+  const cf=document.getElementById('clinicFilter').value, months=monthsBack(statRange), thisM=today().slice(0,7);
+  const P=patients.filter(p=>!cf||p.clinic===cf);
+  // events: payments and visits, attributed to the clinic where they happened
+  const pays=[],visits=[];
+  for(const p of patients){const pc=p.currency||'IQD';
+    if(num(p.downPay)&&(p.payDate||p.firstVisit))pays.push({m:(p.payDate||p.firstVisit).slice(0,7),clinic:p.clinic||'—',amt:num(p.downPay),c:pc});
+    for(const v of p.visits||[]){if(!v.date)continue;const cl=v.clinic||p.clinic||'—';visits.push({m:v.date.slice(0,7),clinic:cl});if(num(v.paid))pays.push({m:v.date.slice(0,7),clinic:cl,amt:num(v.paid),c:pc})}}
+  const fp=pays.filter(x=>x.c===statCur&&(!cf||x.clinic===cf)), fv=visits.filter(x=>!cf||x.clinic===cf);
+  const clinics=[...new Set(patients.map(p=>p.clinic||'—'))].sort(); // fixed order -> fixed colour per clinic
+  const ccol=c=>SERIES[clinics.indexOf(c)%SERIES.length];
+  const shown=cf?[cf]:clinics;
+  const incSeries=shown.map(c=>({name:c,color:ccol(c),vals:months.map(m=>fp.filter(x=>x.clinic===c&&x.m===m).reduce((a,x)=>a+x.amt,0))}));
+  const visSeries=shown.map(c=>({name:c,color:ccol(c),vals:months.map(m=>fv.filter(x=>x.clinic===c&&x.m===m).length)}));
+  const F=v=>fmt(v,statCur);
+  const collectedM=fp.filter(x=>x.m===thisM).reduce((a,x)=>a+x.amt,0), collectedR=fp.filter(x=>months.includes(x.m)).reduce((a,x)=>a+x.amt,0);
+  const owing=P.filter(p=>(p.currency||'IQD')===statCur).map(p=>({p,m:money(p)})).filter(o=>o.m.rem>0).sort((a,b)=>b.m.rem-a.m.rem);
+  const outstanding=owing.reduce((a,o)=>a+o.m.rem,0);
+  const active=P.filter(p=>p.status==='Active treatment').length, newM=P.filter(p=>(p.firstVisit||'').slice(0,7)===thisM).length;
+  const finished=P.filter(p=>p.status==='Finished'&&p.visits&&p.visits.length);
+  const avgDur=finished.length?Math.round(finished.reduce((a,p)=>{const d=p.visits.map(v=>v.date).sort();return a+(new Date(d[d.length-1])-new Date(d[0]))/2.63e9},0)/finished.length):null;
+  const perClinic=clinics.filter(c=>!cf||c===cf).map(c=>{const cp=patients.filter(p=>(p.clinic||'—')===c);return{c,pts:cp.length,act:cp.filter(p=>p.status==='Active treatment').length,vis:visits.filter(v=>v.clinic===c&&months.includes(v.m)).length,col:pays.filter(x=>x.c===statCur&&x.clinic===c&&months.includes(x.m)).reduce((a,x)=>a+x.amt,0),out:cp.filter(p=>(p.currency||'IQD')===statCur).reduce((a,p)=>a+Math.max(0,money(p).rem),0)}});
+  const sel=(id,opts,v,fn)=>`<select onchange="${fn}">${opts.map(([k,l])=>`<option value="${k}" ${String(k)===String(v)?'selected':''}>${l}</option>`).join('')}</select>`;
+  document.getElementById('main').innerHTML=`<div class="hdr"><h2>📊 Statistics</h2><span class="note">${cf?esc(cf):'All clinics'} (change in the clinic filter on the left)</span></div>
+  <div class="filters noprint">${sel('r',[[6,'Last 6 months'],[12,'Last 12 months'],[24,'Last 24 months']],statRange,"statRange=+this.value;showStats()")}${sel('c',[['IQD','IQD'],['USD','USD']],statCur,"statCur=this.value;showStats()")}</div>
+  <div class="tiles">
+   <div class="tile g5"><small>Collected this month</small><b>${F(collectedM)}</b></div>
+   <div class="tile g2"><small>Collected, last ${statRange} mo</small><b>${F(collectedR)}</b></div>
+   <div class="tile g6"><small>Outstanding balances</small><b>${F(outstanding)}</b></div>
+   <div class="tile g1"><small>Active patients</small><b>${active}</b></div>
+   <div class="tile g4"><small>Visits this month</small><b>${fv.filter(v=>v.m===thisM).length}</b></div>
+   <div class="tile g3"><small>New patients this month</small><b>${newM}</b></div></div>
+  <div class="sgrid">
+   <div class="card" style="--c:#16a34a"><h3>💰 Income collected per month (${statCur})</h3>${vbars(months,incSeries,F)}</div>
+   <div class="card" style="--c:#d97706"><h3>🗓️ Visits per month</h3>${vbars(months,visSeries,v=>v+' visit'+(v===1?'':'s'))}</div>
+   <div class="card" style="--c:#0d9488"><h3>👥 Patients by status</h3>${hbars(countBy(P.map(p=>p.status)),'#257de0',v=>v+' pt')}</div>
+   <div class="card" style="--c:#4f46e5"><h3>🦷 Case mix: Angle class</h3>${hbars(countBy(P.map(p=>p.angle)),'#257de0',v=>v+' pt')}</div>
+   <div class="card" style="--c:#7c3aed"><h3>🔧 Appliances used</h3>${hbars(countBy(P.flatMap(p=>p.appliance||[])),'#257de0',v=>v+' pt')}</div>
+   <div class="card" style="--c:#db2777"><h3>✂️ Extraction vs non-extraction</h3>${hbars(countBy(P.map(p=>p.extraction)),'#257de0',v=>v+' pt')}</div>
+  </div>
+  <div class="card" style="--c:#4f46e5;margin-top:14px"><h3>🏥 By clinic (last ${statRange} months)</h3><div style="overflow:auto"><table><tr><th>Clinic</th><th>Patients</th><th>Active</th><th>Visits</th><th>Collected</th><th>Outstanding</th></tr>
+   ${perClinic.map(r=>`<tr><td><i style="display:inline-block;width:10px;height:10px;border-radius:3px;background:${ccol(r.c)};margin-right:6px"></i>${esc(r.c)}</td><td>${r.pts}</td><td>${r.act}</td><td>${r.vis}</td><td>${F(r.col)}</td><td style="color:${r.out?'var(--red)':'inherit'}">${F(r.out)}</td></tr>`).join('')}</table></div></div>
+  <div class="card" style="--c:#dc2626"><h3>⚠️ Highest balances owed (${statCur})</h3>${owing.length?`<table><tr><th>Patient</th><th>Clinic</th><th>Paid</th><th>Remaining</th></tr>${owing.slice(0,10).map(o=>`<tr style="cursor:pointer" onclick="openPatient('${o.p.id}')"><td>${esc(o.p.name)}</td><td>${esc(o.p.clinic||'')}</td><td>${F(o.m.paid)} / ${F(o.m.total)}</td><td style="color:var(--red);font-weight:600">${F(o.m.rem)}</td></tr>`).join('')}</table>`:'<p class="note">Nobody owes anything 🎉</p>'}</div>
+  ${avgDur!=null?`<p class="note">Average treatment time of finished cases: ${avgDur} months.</p>`:''}`;
+}
+
+// ---------- Actions ----------
+async function openPatient(id){cur=patients.find(p=>p.id===id);await signPhotos(cur);tab='visits';renderList();renderMain();document.querySelector('aside').classList.remove('show')}
+async function newPatient(){const p={id:uid(),name:'',status:'Consultation',firstVisit:today(),visits:[],photos:[],ceph:{},updated:new Date().toISOString()};patients.push(p);await put(p);openPatient(p.id)}
+async function removePatient(){if(!confirm('Delete '+(cur.name||'this patient')+' permanently?'))return;await del(cur.id);patients=patients.filter(p=>p.id!==cur.id);cur=null;renderList();renderMain()}
+function addVisit(){const l=cur.visits[0]||{};const n=new Date();n.setDate(n.getDate()+28);cur.visits.unshift({date:today(),clinic:l.clinic||cur.clinic||'',uw:l.uw||'',lw:l.lw||'',elastics:l.elastics||'',next:n.toISOString().slice(0,10)});save();renderMain()}
+function delVisit(i){if(confirm('Delete this visit?')){cur.visits.splice(i,1);save();renderMain()}}
+function delPhoto(i){if(confirm('Delete this photo?')){const[x]=cur.photos.splice(i,1);if(CLOUD&&x.path)sb.storage.from('photos').remove([x.path]);save();renderMain()}}
+async function addPhotos(files){const tag=document.getElementById('phTag').value;busy(1,'Uploading photos…');try{for(const f of files){const src=await shrink(f);if(CLOUD){const path=await uploadPhoto(await dataUrlToBlob(src));URLS[path]=src;cur.photos.push({tag,date:today(),path})}else cur.photos.push({tag,date:today(),src})}}catch(e){alert('Upload failed: '+(e.message||e))}busy(0);save();renderMain()}
+function shrink(f){return new Promise(r=>{const img=new Image();img.onload=()=>{const k=Math.min(1,1600/Math.max(img.width,img.height)),c=document.createElement('canvas');c.width=img.width*k;c.height=img.height*k;c.getContext('2d').drawImage(img,0,0,c.width,c.height);r(c.toDataURL('image/jpeg',.82))};img.src=URL.createObjectURL(f)})}
+function exportAll(){const b=new Blob([JSON.stringify({app:'ortho-case-sheet',v:1,exported:new Date().toISOString(),patients})],{type:'application/json'});const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download='ortho-backup-'+today()+'.json';a.click()}
+async function importAll(f){if(!f)return;const d=JSON.parse(await f.text());if(!d.patients)return alert('Not a backup file');if(!confirm(`Restore ${d.patients.length} patients? Patients with the same ID will be overwritten.`))return;for(const p of d.patients)await put(p);patients=await getAll();cur=null;renderList();renderMain()}
+
+// ---------- Sample data (FAKE patients) ----------
+const D=k=>{const d=new Date();d.setDate(d.getDate()+k);return d.toISOString().slice(0,10)};
+const SAMPLE=[
+ {name:'Sample – Zahraa A.',fileNo:'K-001',dob:'2011-04-12',sex:'Female',clinic:'Clinic A',status:'Active treatment',complaint:'My front teeth stick out',dentition:'Permanent',angle:'Class II div 1',molarR:'Class II full',molarL:'Class II ½ unit',overjet:8,overbite:'5 mm (70%)',crowdU:2,crowdL:3,skeletal:'Class II',vertical:'Normodivergent',growth:'CS3',habits:['Mouth breathing'],appliance:['MBT fixed','Functional'],extraction:'Non-extraction',estDuration:24,price:1500000,currency:'IQD',downPay:500000,payDate:D(-52),diagnosis:'Class II div 1 on mild skeletal Class II base, increased OJ, deep bite.',
+  ceph:{SNA:{pre:'81'},SNB:{pre:'75'},ANB:{pre:'6'},IMPA:{pre:'97'}},
+  visits:[{date:D(-24),clinic:'Clinic A',uw:'0.016 NiTi',lw:'0.016 NiTi',proc:'Bond lower',elastics:'',paid:250000,next:D(4)},{date:D(-52),clinic:'Clinic A',uw:'0.014 NiTi',lw:'',proc:'Bond upper',elastics:'',paid:250000,next:D(-24)}]},
+ {name:'Sample – Ali H.',fileNo:'B-014',dob:'1998-09-03',sex:'Male',clinic:'Clinic B',status:'Consultation',complaint:'Crowded lower teeth',dentition:'Permanent',angle:'Class I',molarR:'Class I',molarL:'Class I',overjet:3,overbite:'2 mm',crowdU:5,crowdL:7,extraction:'4 premolars (4/4)',appliance:['Self-ligating'],price:1800000,currency:'IQD',estDuration:20,visits:[{date:D(-30),clinic:'Clinic B',proc:'Records',next:D(-2)}]},
+ {name:'Sample – Noor K.',fileNo:'A-102',dob:'2015-01-28',sex:'Female',clinic:'Clinic A',status:'Records',complaint:'Lower jaw forward',dentition:'Mixed',angle:'Class III',crossbite:'Anterior 11 21',growth:'CS2',appliance:['RME / expander'],price:400,currency:'USD',downPay:200,estDuration:12,visits:[{date:D(-7),clinic:'Clinic A',proc:'Expander activation',elastics:'',next:D(0)}]}
+];
+function moreSamples(){
+  let seed=7;const rnd=()=>(seed=(seed*9301+49297)%233280)/233280,pick=a=>a[Math.floor(rnd()*a.length)];
+  const names=['Huda','Mustafa','Sara','Hussein','Maryam','Ahmed','Fatima','Yousif','Ruqaya','Omar','Zainab','Abbas'];
+  const W=['0.014 NiTi','0.016 NiTi','0.018 NiTi','0.016x0.022 NiTi','0.017x0.025 SS','0.019x0.025 SS'];
+  return names.map((n,i)=>{const clinic=pick(['Clinic A','Clinic A','Clinic B','Clinic C']),start=-Math.floor(30+rnd()*330),price=pick([1200000,1500000,1800000,2000000]),nv=Math.max(1,Math.floor(-start/30)),fin=i%6===5;
+    const visits=[];for(let k=0;k<nv;k++){const d=start+k*30+Math.floor(rnd()*6);if(d>0)break;visits.unshift({date:D(d),clinic,uw:W[Math.min(W.length-1,Math.floor(k/2))],lw:W[Math.min(W.length-1,Math.floor(k/2))],proc:k?pick(['Wire change','Power chain','Ligature tie-back','Elastics started']):'Bond upper + lower',paid:k?pick([0,100000,150000,200000]):0,next:D(d+30)})}
+    return{name:'Sample – '+n+' '+String.fromCharCode(65+i)+'.',fileNo:'S-'+(200+i),clinic,status:fin?'Finished':pick(['Active treatment','Active treatment','Active treatment','Retention']),firstVisit:D(start-14),angle:pick(['Class I','Class I','Class II div 1','Class II div 2','Class III']),appliance:[pick(['MBT fixed','MBT fixed','Self-ligating','Ceramic','Clear aligners'])],extraction:pick(['Non-extraction','Non-extraction','4 premolars (4/4)','Upper 4s only']),estDuration:pick([18,20,24]),price,currency:'IQD',downPay:pick([300000,500000]),payDate:D(start),visits}});
+}
+async function boot(){
+ if(window.SUPABASE_URL&&!window.supabase){document.getElementById('main').innerHTML='<div class="empty">⚠️ Could not load the cloud library. Check your internet connection and reload.</div>';return}
+ if(CLOUD){const{data:{session}}=await sb.auth.getSession();if(!session){document.getElementById('login').style.display='grid';return}
+   document.getElementById('outBtn').style.display='';busy(1);patients=await getAll();busy(0);renderList();
+   if(!patients.length)document.getElementById('list').innerHTML='<p class="note">No patients yet.</p><button style="width:100%" onclick="loadSamples()">Add sample patients to try it</button>';return}
+ db=await openDB();patients=await getAll();
+ if(!patients.length&&!localStorage.getItem('seeded')){for(const s of [...SAMPLE,...moreSamples()]){const p={id:uid(),photos:[],ceph:{},visits:[],...s,updated:new Date().toISOString()};await put(p)}localStorage.setItem('seeded','1');patients=await getAll()}
+ renderList();}
+async function loadSamples(){busy(1,'Adding samples…');for(const s of [...SAMPLE,...moreSamples()]){const p={id:uid(),photos:[],ceph:{},visits:[],...s,updated:new Date().toISOString()};await put(p)}patients=await getAll();busy(0);renderList()}
+if(CLOUD)sb.auth.onAuthStateChange(ev=>{if(ev==='PASSWORD_RECOVERY'){const np=prompt('Choose a new password (min 8 characters):');if(np)sb.auth.updateUser({password:np}).then(({error})=>alert(error?error.message:'Password updated.'))}});
+boot();
+</script>
+</body>
+</html>
